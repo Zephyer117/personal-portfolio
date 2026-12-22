@@ -262,15 +262,15 @@ export default function Portfolio({ data }: PortfolioProps) {
                 <motion.div
                   className="relative rounded-xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 cursor-pointer shadow-md hover:shadow-lg transition-shadow duration-300"
                   style={{ transform: "translateZ(20px)" }}
-                  onClick={() => project.images[0]?.asset && setLightboxImage(getImageUrl(project.images[0].asset._ref))}
+                  onClick={() => project.images?.[0]?.asset && setLightboxImage(getImageUrl(project.images[0].asset._ref))}
                   whileHover={{ scale: 1.05 }}
                 >
-                  {project.images[0]?.asset ? (
+                  {project.images?.[0]?.asset ? (
                     <motion.div
                       style={{ transform: "translateZ(10px)" }}
                     >
                       <Image
-                        src={getImageUrl(project.images[0].asset._ref)}
+                        src={getImageUrl(project.images?.[0]?.asset?._ref || '')}
                         alt={project.title}
                         width={600}
                         height={400}
